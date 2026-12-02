@@ -1,5 +1,5 @@
 context:
-  version: "7.25.0"
+  version: "7.28.0"
   common_deselect:
     - "--deselect tests/test_unit_damaged_pages.py::test_lost_resources_object_is_reported"
     # segfaults with conda-forge's blend2d 0.21.2, which lacks the JIT fill fix
@@ -17,7 +17,7 @@ package:
 
 source:
   url: https://github.com/DS4SD/docling-parse/archive/refs/tags/v${{ version }}.zip
-  sha256: b9ac6fc0d203f9fb3a390c027073ad62951952e83fc66c2d056a4ccf628675ef
+  sha256: 7840c5b62372eadcfb97b808e3377e6303d3b5676ff4df945b315358788a7088
   patches:
     - fix-utfcpp.patch
 
@@ -86,9 +86,15 @@ tests:
         - pytest
         - huggingface_hub
         - fonttools
+        # test_unit_pdf_compat asserts exact signature parity with upstream's pin
+        - pypdf ==6.21.1
+        # needed by pypdf for AES encryption tests
+        - cryptography >=3.1
+        - pypdfium2
     files:
       source:
         - scripts/benchmarking/
+        - scripts/tools/
         - tests/
     script:
       # run only unittests, otherwise we would need to download a huge
