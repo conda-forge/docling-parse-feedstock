@@ -86,7 +86,10 @@ tests:
         - pytest
         - huggingface_hub
         - fonttools
-        - pypdf
+        # test_unit_pdf_compat asserts exact signature parity with upstream's pin
+        - pypdf ==6.21.1
+        # needed by pypdf for AES encryption tests
+        - cryptography >=3.1
         - pypdfium2
     files:
       source:
