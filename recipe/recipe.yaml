@@ -57,7 +57,9 @@ requirements:
     - cxxopts
     - loguru-cpp
     - nlohmann_json
-    - utfcpp
+    # 5.x drops the 3-arg utf8::internal::validate_next used in page_font.h;
+    # upstream vendors v4.0.6
+    - utfcpp <5
     - libjpeg-turbo
     - openjpeg
     - lcms2
