@@ -6,6 +6,10 @@ context:
   # so probably something leaks from the host system
   linux_deselect:
     - "--deselect=tests/test_unit_text_render_modes.py::test_stroking_render_mode_is_heavier_than_fill"
+    # segfaults with conda-forge's blend2d 0.21.2, which lacks the JIT fill fix
+    # (blend2d/blend2d#267); upstream docling-parse vendors a patched blend2d fork
+    # (blend2d/blend2d#275). Drop once blend2d ships the fix.
+    - "--deselect=tests/test_unit_affine_image_clip.py::test_skewed_image_past_right_clip_edge_renders"
 
 package:
   name: docling-parse
