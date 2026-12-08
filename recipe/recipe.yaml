@@ -1,5 +1,5 @@
 context:
-  version: "7.28.0"
+  version: "7.29.0"
   common_deselect:
     - "--deselect tests/test_unit_damaged_pages.py::test_lost_resources_object_is_reported"
     # segfaults with conda-forge's blend2d 0.21.2, which lacks the JIT fill fix
@@ -17,7 +17,7 @@ package:
 
 source:
   url: https://github.com/DS4SD/docling-parse/archive/refs/tags/v${{ version }}.zip
-  sha256: 7840c5b62372eadcfb97b808e3377e6303d3b5676ff4df945b315358788a7088
+  sha256: accb57607f8dcd19ee5b5a1e2e00af6fbea5dcab0d784b1763fc587d32ab2c69
   patches:
     - fix-utfcpp.patch
 
