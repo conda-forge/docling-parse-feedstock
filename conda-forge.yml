@@ -1,5 +1,5 @@
 bot:
-  inspection: hint-grayskull
+  inspection: hint
 #build_platform:
   # TODO: Reenable once blend2d is available for ppc64le
   # linux_ppc64le: linux_64
